@@ -27,7 +27,7 @@ html,body{margin:0;height:100%;background:#05090d;color:#cfe3f2;font:12px/1.4 ui
 <script>
 /* MOSAIC-spillet ligger i tre dele (GitHub tillader højst 25 MB pr. fil via browseren).
    Delene hentes, sættes sammen og åbnes som én side. Efter første åbning ligger alt i telefonens cache, så spillet virker uden net. */
-const PARTS=["mosaic.1.txt","mosaic.2.txt","mosaic.3.txt"],TOTAL=28116493;
+const PARTS=["mosaic.1.txt","mosaic.2.txt","mosaic.3.txt"],TOTAL=28120605;
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 const bi=document.getElementById("bi"),pt=document.getElementById("p");
 (async()=>{try{let got=0;const out=[];
