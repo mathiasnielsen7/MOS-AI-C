@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MOSAIC</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#05090d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MOSAIC">
+<style>
+html,body{margin:0;height:100%;background:#05090d;color:#cfe3f2;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace}
+#l{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;letter-spacing:.2em}
+#lg{font:700 44px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#d6e2e0}
+#lg span{color:#3dff9a;text-shadow:0 0 18px rgba(61,255,154,.55)}
+#bar{width:min(260px,70vw);height:3px;background:#12212c}
+#bar i{display:block;height:100%;width:0;background:#3dff9a;transition:width .15s}
+#p{color:#7a8a99;font-size:11px}
+</style>
+</head>
+<body>
+<div id="l"><div id="lg">MOS<span>AI</span>C</div><div id="bar"><i id="bi"></i></div><div id="p">INDLÆSER …</div></div>
+<script>
+/* MOSAIC-spillet ligger i tre dele (GitHub tillader højst 25 MB pr. fil via browseren).
+   Delene hentes, sættes sammen og åbnes som én side. Efter første åbning ligger alt i telefonens cache, så spillet virker uden net. */
+const PARTS=["mosaic.1.txt","mosaic.2.txt","mosaic.3.txt"],TOTAL=28116493;
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+const bi=document.getElementById("bi"),pt=document.getElementById("p");
+(async()=>{try{let got=0;const out=[];
+  for(const p of PARTS){const r=await fetch(p);if(!r.ok)throw new Error(p+" ("+r.status+")");
+    if(r.body&&r.body.getReader){const rd=r.body.getReader(),ch=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;got+=value.length;
+        const f=Math.min(1,got/TOTAL);bi.style.width=(f*100).toFixed(1)+"%";pt.textContent="INDLÆSER "+Math.round(f*100)+" %";}
+      const a=new Uint8Array(n);let o=0;for(const c of ch){a.set(c,o);o+=c.length;}out.push(new TextDecoder("utf-8").decode(a));}
+    else{const t=await r.text();out.push(t);}}
+  pt.textContent="STARTER …";await new Promise(r=>setTimeout(r,30));
+  const html=out.join("");out.length=0;document.open();document.write(html);document.close();
+}catch(e){pt.textContent="KUNNE IKKE INDLÆSE: "+e.message+" – åbn siden igen med netforbindelse.";}})();
+</script>
+</body>
+</html>
