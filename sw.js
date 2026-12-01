@@ -1,6 +1,6 @@
 /* MOSAIC service worker: gemmer hele spillet på telefonen, så det kan bruges uden net.
    Ved en ny version: ret VERSION herunder, så hentes de nye filer næste gang appen åbnes med net. */
-const VERSION = "mosaic-v0.41";
+const VERSION = "mosaic-v0.42";
 const FILES = ["./", "index.html", "mosaic.1.txt", "mosaic.2.txt", "mosaic.3.txt",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 

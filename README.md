@@ -1,4 +1,4 @@
-# MOSAIC – mobilversion (v0.41)
+# MOSAIC – mobilversion (v0.42)
 
 MOSAIC er et wargame, der viser Mosaic Warfare og en AI-understøttet drone assault brigade.
 Denne mappe er klar til GitHub Pages. Den kan installeres som app på telefonen og virker uden net, når den først er åbnet én gang.
